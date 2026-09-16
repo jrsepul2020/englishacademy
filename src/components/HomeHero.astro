@@ -1,23 +1,28 @@
 ---
 /**
  * Hero editorial 50/50 — Educana Home
- * Sustituye la foto en: public/images/hero-educana.jpg
+ * SEO: H1 = "Academia de inglés en Sevilla Este"
+ * Foto: public/images/hero-educana.jpg
  */
 ---
 
 <section id="hero" class="hero" aria-labelledby="hero-heading">
   <div class="hero__grid">
     <div class="hero__content">
-      <p class="hero__eyebrow">Academia de inglés en Sevilla Este</p>
+      <p class="hero__eyebrow">Educana Inglés</p>
 
       <h1 id="hero-heading" class="hero__title">
-        <span class="hero__title-line">Aprende inglés.</span>
-        <span class="hero__title-line">Habla.</span>
-        <span class="hero__title-line hero__title-line--accent">Avanza.</span>
+        <span class="hero__title-line">Academia de inglés</span>
+        <span class="hero__title-line">en <span class="hero__title-accent">Sevilla Este</span></span>
       </h1>
 
+      <p class="hero__tagline">
+        Aprende inglés. Habla. <span class="hero__tagline-accent">Avanza.</span>
+      </p>
+
       <p class="hero__lead">
-        Clases de inglés para niños, jóvenes y adultos en Sevilla Este.
+        En nuestra academia de inglés en Sevilla Este encontrarás cursos para niños, adolescentes y
+        adultos, y preparación para Trinity, Cambridge, EOI y Aptis.
       </p>
 
       <div class="hero__actions">
@@ -27,13 +32,13 @@
         <a href="#cursos" class="hero__cta hero__cta--secondary">Ver cursos</a>
       </div>
 
-      <p class="hero__audience">Kids · Teens · Adultos</p>
+      <p class="hero__audience">Kids · Teens · Adultos · Centro examinador Trinity</p>
     </div>
 
     <div class="hero__media">
       <img
         src="/images/hero-educana.jpg"
-        alt="Clase de inglés en Academia Educana Sevilla Este"
+        alt="Academia de inglés en Sevilla Este: clase presencial en Educana Inglés"
         width="1200"
         height="1600"
         class="hero__img"
@@ -63,7 +68,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1.75rem;
+    gap: 1.35rem;
     padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
     background: var(--hero-navy);
   }
@@ -80,12 +85,12 @@
 
   .hero__title {
     margin: 0;
-    max-width: 14ch;
+    max-width: 12ch;
     font-family: var(--font-heading);
-    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    font-size: clamp(2.55rem, 6.5vw, 4.75rem);
     font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.06em;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
     color: var(--hero-white);
     text-wrap: balance;
   }
@@ -94,14 +99,27 @@
     display: block;
   }
 
-  .hero__title-line--accent {
+  .hero__title-accent {
+    color: var(--hero-red);
+  }
+
+  .hero__tagline {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .hero__tagline-accent {
     color: var(--hero-red);
   }
 
   .hero__lead {
     margin: 0;
-    max-width: 28rem;
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    max-width: 32rem;
+    font-size: clamp(1.02rem, 2vw, 1.15rem);
     line-height: 1.65;
     color: rgb(255 255 255 / 0.82);
   }
@@ -172,7 +190,7 @@
     position: relative;
     width: 100%;
     height: 55vh;
-    min-height: 26.25rem; /* 420px */
+    min-height: 26.25rem;
     overflow: hidden;
     background: var(--hero-navy);
   }
@@ -185,7 +203,6 @@
     object-position: center;
   }
 
-  /* Tablet: 55% contenido / 45% fotografía */
   @media (min-width: 768px) {
     .hero__grid {
       grid-template-columns: 55fr 45fr;
@@ -193,7 +210,7 @@
     }
 
     .hero__content {
-      gap: 1.85rem;
+      gap: 1.5rem;
       padding-block: clamp(3rem, 5vw, 5rem);
     }
 
@@ -204,7 +221,6 @@
     }
   }
 
-  /* Desktop: 50% / 50% */
   @media (min-width: 1024px) {
     .hero {
       --hero-header: 6rem;
@@ -216,16 +232,16 @@
     }
 
     .hero__content {
-      gap: 2rem;
+      gap: 1.65rem;
       padding-inline: clamp(3rem, 6vw, 5.5rem);
     }
 
     .hero__title {
-      font-size: clamp(3.75rem, 5.2vw, 5.75rem);
+      max-width: 11ch;
+      font-size: clamp(3.35rem, 4.6vw, 4.85rem);
     }
   }
 
-  /* Evitar altura forzada excesiva en pantallas bajas */
   @media (min-width: 768px) and (max-height: 720px) {
     .hero__grid {
       min-height: 0;

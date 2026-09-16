@@ -4,7 +4,9 @@ import Button from "./Button.astro";
 import { Menu, X } from "lucide-astro";
 
 const navLinks = [
-  { label: "Cursos", href: "/#cursos" },
+  { label: "Kids", href: "/ingles-kids" },
+  { label: "Teens", href: "/ingles-teens" },
+  { label: "Adultos", href: "/ingles-adultos" },
   { label: "Exámenes", href: "/#examenes" },
   { label: "Trinity", href: "/trinity" },
   { label: "Niveles", href: "/#niveles" },
@@ -19,12 +21,12 @@ const navLinks = [
       Educana<span class="text-red"> Inglés</span>
     </a>
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Navegación principal">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-ink/80 hover:text-red"
+            class="font-heading text-[0.9rem] xl:text-[0.95rem] font-medium tracking-[-0.01em] text-ink/80 hover:text-red"
           >
             {link.label}
           </a>

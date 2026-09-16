@@ -9,12 +9,47 @@ import HomeWhyUs from "../components/HomeWhyUs.astro";
 import HomeModalities from "../components/HomeModalities.astro";
 import HomeExperience from "../components/HomeExperience.astro";
 import Footer from "../components/Footer.astro";
+
+const title = "Academia de inglés en Sevilla Este | Educana Inglés";
+const description =
+  "Academia de inglés en Sevilla Este para niños, adolescentes y adultos. Cursos A2–C1 y preparación Trinity, Cambridge, EOI y Aptis. Prueba de nivel gratis.";
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Educana Inglés",
+  alternateName: "Academia Educana Inglés",
+  description,
+  url: "https://www.academiaeducana.com/",
+  telephone: ["+34954409696", "+34686085566"],
+  email: "secretaria@academiaeducana.com",
+  image: "https://www.academiaeducana.com/images/hero-educana.jpg",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Avd. de las Ciencias 25, local 7, Edf. Galileo",
+    addressLocality: "Sevilla",
+    addressRegion: "Sevilla",
+    addressCountry: "ES",
+  },
+  areaServed: {
+    "@type": "Place",
+    name: "Sevilla Este",
+  },
+  knowsAbout: [
+    "Academia de inglés en Sevilla Este",
+    "Cursos de inglés Kids Teens Adultos",
+    "Exámenes Trinity College London",
+    "Cambridge",
+    "EOI",
+    "Aptis",
+  ],
+};
 ---
 
-<Layout
-  title="Educana Inglés"
-  description="Academia de inglés en Sevilla Este para niños, jóvenes y adultos, con preparación para los principales exámenes oficiales."
->
+<Layout title={title} description={description} image="/images/hero-educana.jpg">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </Fragment>
   <HomeHeader />
   <main>
     <HomeHero />
@@ -27,9 +62,3 @@ import Footer from "../components/Footer.astro";
   </main>
   <Footer />
 </Layout>
-
-
-
-
-
-
