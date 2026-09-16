@@ -1,0 +1,345 @@
+---
+/**
+ * Cursos — Inglés para cada etapa
+ * Lookbook editorial: 3 paneles fotográficos + acentos por etapa
+ * Fotos: public/images/cursos/{kids,teens,adultos}.jpg
+ */
+const courses = [
+  {
+    id: "kids",
+    accent: "#F49B00",
+    category: "Kids",
+    title: "Inglés para niños",
+    description:
+      "Los más pequeños aprenden inglés mientras se divierten y ganan confianza.",
+    href: "#contacto",
+    image: "/images/cursos/kids.jpg",
+    alt: "Niños aprendiendo inglés con letras de colores en Academia Educana",
+  },
+  {
+    id: "teens",
+    accent: "#D60A51",
+    category: "Teens",
+    title: "Inglés para adolescentes",
+    description:
+      "Cursos para jóvenes de todos los niveles, con foco en expresión oral y escrita.",
+    href: "#contacto",
+    image: "/images/cursos/teens.jpg",
+    alt: "Adolescentes en clase de inglés en Academia Educana Sevilla Este",
+  },
+  {
+    id: "adultos",
+    accent: "#1C70B7",
+    category: "Adultos",
+    title: "Inglés para adultos",
+    description:
+      "Cursos para adultos de distintos niveles, también para viajar y desenvolverse con seguridad.",
+    href: "#contacto",
+    image: "/images/cursos/adultos.jpg",
+    alt: "Adultos aprendiendo inglés en Academia Educana Sevilla Este",
+  },
+];
+---
+
+<section id="cursos" class="cursos section-space" aria-labelledby="cursos-heading">
+  <div class="cursos__shell">
+    <header class="cursos__header">
+      <div class="cursos__intro">
+        <p class="cursos__eyebrow">Cursos de inglés</p>
+        <h2 id="cursos-heading" class="cursos__title">Inglés para cada etapa.</h2>
+        <p class="cursos__lead">Programas adaptados a cada edad, nivel y objetivo.</p>
+      </div>
+      <a href="#contacto" class="cursos__all">
+        Ver todos los cursos <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <ul class="cursos__grid">
+      {
+        courses.map((course) => (
+          <li>
+            <article class="panel" style={`--panel-accent: ${course.accent}`}>
+              <div class="panel__media">
+                <img
+                  src={course.image}
+                  alt={course.alt}
+                  width="1200"
+                  height="900"
+                  class="panel__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="panel__body">
+                <span class="panel__rule" aria-hidden="true" />
+                <p class="panel__category">{course.category}</p>
+                <h3 class="panel__title">{course.title}</h3>
+                <p class="panel__text">{course.description}</p>
+                <a href={course.href} class="panel__link">
+                  Ver curso <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cursos {
+    --cursos-navy: #14213d;
+    --cursos-cream: #f7f5ef;
+    --cursos-muted: #657080;
+    --cursos-red: #e50920;
+    background: var(--cursos-cream);
+  }
+
+  .cursos__shell {
+    width: min(92rem, 92vw);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .cursos__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+  }
+
+  .cursos__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 38rem;
+  }
+
+  .cursos__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cursos-red);
+  }
+
+  .cursos__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4.8vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: var(--cursos-navy);
+    text-wrap: balance;
+  }
+
+  .cursos__lead {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--cursos-muted);
+  }
+
+  .cursos__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cursos-navy);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgb(20 33 61 / 0.22);
+    transition:
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .cursos__all:hover {
+    color: var(--cursos-red);
+    border-color: var(--cursos-red);
+  }
+
+  .cursos__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  /* Altura controlada: protagonista sin desbordar la sección */
+  .panel__media {
+    position: relative;
+    width: 100%;
+    height: 16.5rem; /* 264px móvil */
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background: var(--cursos-navy);
+  }
+
+  .panel__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 320ms ease;
+  }
+
+  .panel:hover .panel__img {
+    transform: scale(1.04);
+  }
+
+  .panel__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .panel__rule {
+    display: block;
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--panel-accent);
+    margin-bottom: 0.15rem;
+  }
+
+  .panel__category {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--panel-accent);
+  }
+
+  .panel__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--cursos-navy);
+  }
+
+  .panel__text {
+    margin: 0;
+    max-width: 32ch;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--cursos-muted);
+  }
+
+  .panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.2rem;
+    min-height: 2.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--panel-accent);
+    text-decoration: none;
+    transition: opacity 180ms ease;
+  }
+
+  .panel__link:hover {
+    opacity: 0.82;
+  }
+
+  .cursos__all:focus-visible,
+  .panel__link:focus-visible {
+    outline: 2px solid var(--cursos-red);
+    outline-offset: 3px;
+  }
+
+  /* Tablet ancha / desktop: 3 columnas desde 800px */
+  @media (min-width: 800px) {
+    .cursos__header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cursos__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem 1.25rem;
+    }
+
+    .panel__media {
+      height: 15.5rem; /* ~248px en ~800–1000px */
+    }
+
+    .panel__text {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cursos__shell {
+      width: min(96rem, 94vw);
+      padding-inline: clamp(1.5rem, 2.5vw, 2.5rem);
+    }
+
+    .cursos__grid {
+      gap: 1.75rem 1.5rem;
+    }
+
+    .panel__media {
+      height: 19.5rem; /* 312px */
+      border-radius: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .panel__media {
+      height: 22.5rem; /* 360px */
+    }
+
+    .cursos__grid {
+      gap: 2rem 1.75rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .panel__media {
+      height: 25rem; /* 400px */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel__img,
+    .cursos__all,
+    .panel__link {
+      transition: none;
+    }
+
+    .panel:hover .panel__img {
+      transform: none;
+    }
+  }
+</style>

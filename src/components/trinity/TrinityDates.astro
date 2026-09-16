@@ -1,0 +1,250 @@
+---
+/**
+ * Convocatorias Trinity — timeline editorial con selector
+ */
+import { formatTrinityDate, trinityConvocatorias } from "../../data/trinity-dates";
+
+const tabs = [
+  { id: "ise-gese", label: "ISE / GESE" },
+  { id: "ise-digital", label: "ISE Digital" },
+] as const;
+---
+
+<section id="trinity-convocatorias" class="tdates section-space" aria-labelledby="trinity-dates-heading">
+  <div class="tdates__shell">
+    <header class="tdates__header">
+      <p class="tdates__eyebrow">Calendario</p>
+      <h2 id="trinity-dates-heading" class="tdates__title">Próximas convocatorias.</h2>
+    </header>
+
+    <div class="tdates__tabs" role="tablist" aria-label="Tipo de examen">
+      {
+        tabs.map((tab, index) => (
+          <button
+            type="button"
+            class:list={["tdates__tab", index === 0 && "is-active"]}
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={`panel-${tab.id}`}
+            data-trinity-tab={tab.id}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      tabs.map((tab, index) => (
+        <div
+          class:list={["tdates__panel", index !== 0 && "is-hidden"]}
+          role="tabpanel"
+          id={`panel-${tab.id}`}
+          aria-labelledby={`tab-${tab.id}`}
+          data-trinity-panel={tab.id}
+          hidden={index !== 0}
+        >
+          <ol class="tdates__list">
+            {trinityConvocatorias[tab.id].map((item) => (
+              <li class="tdates__item">
+                <div class="tdates__date">
+                  <time datetime={item.date}>{formatTrinityDate(item.date)}</time>
+                  <span class="tdates__day">{item.day}</span>
+                </div>
+                <div class="tdates__meta">
+                  <span class="tdates__type">{item.type}</span>
+                  {item.modules && (
+                    <span class="tdates__mods">
+                      {item.modules.map((m) => (
+                        <span class="tdates__mod">{m}</span>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-trinity-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-trinity-panel]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const id = tab.dataset.trinityTab;
+      if (!id) return;
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+
+      panels.forEach((panel) => {
+        const match = panel.dataset.trinityPanel === id;
+        panel.classList.toggle("is-hidden", !match);
+        panel.hidden = !match;
+      });
+    });
+  });
+</script>
+
+<style>
+  .tdates {
+    background: #f7f5ef;
+  }
+
+  .tdates__shell {
+    width: min(52rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .tdates__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tdates__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e50920;
+  }
+
+  .tdates__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #14213d;
+  }
+
+  .tdates__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .tdates__tab {
+    min-height: 2.85rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(20 33 61 / 0.15);
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #14213d;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .tdates__tab.is-active {
+    background: #662482;
+    border-color: #662482;
+    color: #fff;
+  }
+
+  .tdates__tab:focus-visible {
+    outline: 2px solid #e50920;
+    outline-offset: 3px;
+  }
+
+  .tdates__panel.is-hidden {
+    display: none;
+  }
+
+  .tdates__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgb(20 33 61 / 0.12);
+  }
+
+  .tdates__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgb(20 33 61 / 0.12);
+  }
+
+  .tdates__date time {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #14213d;
+  }
+
+  .tdates__day {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    color: #657080;
+  }
+
+  .tdates__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .tdates__type {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #662482;
+  }
+
+  .tdates__mods {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .tdates__mod {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: rgb(102 36 130 / 0.1);
+    color: #662482;
+  }
+
+  @media (min-width: 640px) {
+    .tdates__item {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+
+    .tdates__meta {
+      justify-content: flex-end;
+    }
+  }
+</style>

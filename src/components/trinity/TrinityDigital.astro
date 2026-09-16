@@ -1,0 +1,266 @@
+---
+/**
+ * ISE Digital — timeline + ventajas
+ */
+const timeline = [
+  { label: "Test inicial", time: "10 min" },
+  { label: "Speaking", time: "15 min" },
+  { label: "Listening", time: "20 min" },
+  { label: "Reading", time: "20 min" },
+  { label: "Writing", time: "40 min" },
+];
+
+const benefits = [
+  { value: "3–5", unit: "días", text: "Resultados en 3–5 días" },
+  { value: "1", unit: "sesión", text: "Una única sesión" },
+  { value: "∞", unit: "adaptativo", text: "Examen multinivel y adaptativo" },
+  { value: "0", unit: "previo", text: "No necesitas elegir nivel previamente" },
+  { value: "PDF", unit: "digital", text: "Certificado digital" },
+  { value: "90", unit: "días", text: "Posibilidad de repetir una destreza durante los 90 días posteriores" },
+];
+---
+
+<section id="trinity-digital" class="td section-space" aria-labelledby="trinity-digital-heading">
+  <div class="td__shell">
+    <header class="td__header">
+      <p class="td__eyebrow">ISE Digital</p>
+      <h2 id="trinity-digital-heading" class="td__title">ISE Digital.</h2>
+      <p class="td__subtitle">Tu examen oficial de Trinity, completamente digital.</p>
+    </header>
+
+    <ol class="td__timeline" aria-label="Estructura del examen ISE Digital">
+      {
+        timeline.map((step, i) => (
+          <li class="td-step">
+            <span class="td-step__num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="td-step__label">{step.label}</span>
+            <span class="td-step__time">{step.time}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="td__split">
+      <ul class="td__benefits">
+        {
+          benefits.map((b) => (
+            <li class="td-ben">
+              <p class="td-ben__value">
+                {b.value}
+                <span class="td-ben__unit">{b.unit}</span>
+              </p>
+              <p class="td-ben__text">{b.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="td__media">
+        <img
+          src="/images/trinity/trinity-digital.jpg"
+          alt="Estudiante realizando el examen ISE Digital Trinity"
+          width="1200"
+          height="1400"
+          class="td__img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .td {
+    --td-teal: #009f99;
+    --td-teal-deep: #007a75;
+    --td-teal-dark: #005f5b;
+    background: var(--td-teal);
+    color: #fff;
+  }
+
+  .td__shell {
+    width: min(78rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .td__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 36rem;
+  }
+
+  .td__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .td__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: #fff;
+  }
+
+  .td__subtitle {
+    margin: 0;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .td__timeline {
+    list-style: none;
+    margin: 0;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    border-radius: 1.25rem;
+    background: var(--td-teal-deep);
+  }
+
+  .td-step {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .td-step__num {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .td-step__label {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .td-step__time {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .td__split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .td__benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .td-ben {
+    padding: 1.25rem 1.2rem;
+    border-radius: 1.15rem;
+    background: var(--td-teal-dark);
+  }
+
+  .td-ben__value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .td-ben__unit {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .td-ben__text {
+    margin: 0.65rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .td__media {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    min-height: 18rem;
+    background: var(--td-teal-dark);
+  }
+
+  .td__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 640px) {
+    .td__benefits {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .td__timeline {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem;
+      padding: 1.35rem;
+    }
+
+    .td-step {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      min-height: 8.5rem;
+      align-content: space-between;
+    }
+
+    .td__split {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+    }
+
+    .td__img {
+      min-height: 100%;
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .td__benefits {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

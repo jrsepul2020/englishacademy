@@ -1,0 +1,248 @@
+---
+/**
+ * Hero editorial 50/50 — Educana Home
+ * Sustituye la foto en: public/images/hero-educana.jpg
+ */
+---
+
+<section id="hero" class="hero" aria-labelledby="hero-heading">
+  <div class="hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Academia de inglés en Sevilla Este</p>
+
+      <h1 id="hero-heading" class="hero__title">
+        <span class="hero__title-line">Aprende inglés.</span>
+        <span class="hero__title-line">Habla.</span>
+        <span class="hero__title-line hero__title-line--accent">Avanza.</span>
+      </h1>
+
+      <p class="hero__lead">
+        Clases de inglés para niños, jóvenes y adultos en Sevilla Este.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#contacto" class="hero__cta hero__cta--primary">
+          Prueba de nivel gratuita <span aria-hidden="true">→</span>
+        </a>
+        <a href="#cursos" class="hero__cta hero__cta--secondary">Ver cursos</a>
+      </div>
+
+      <p class="hero__audience">Kids · Teens · Adultos</p>
+    </div>
+
+    <div class="hero__media">
+      <img
+        src="/images/hero-educana.jpg"
+        alt="Clase de inglés en Academia Educana Sevilla Este"
+        width="1200"
+        height="1600"
+        class="hero__img"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --hero-navy: #14213d;
+    --hero-red: #e50920;
+    --hero-white: #ffffff;
+    --hero-header: 5.5rem;
+    background: var(--hero-navy);
+    color: var(--hero-white);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
+    background: var(--hero-navy);
+  }
+
+  .hero__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .hero__title {
+    margin: 0;
+    max-width: 14ch;
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    color: var(--hero-white);
+    text-wrap: balance;
+  }
+
+  .hero__title-line {
+    display: block;
+  }
+
+  .hero__title-line--accent {
+    color: var(--hero-red);
+  }
+
+  .hero__lead {
+    margin: 0;
+    max-width: 28rem;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.65rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    border-radius: 999px;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+    cursor: pointer;
+  }
+
+  .hero__cta--primary {
+    background: var(--hero-red);
+    color: var(--hero-white);
+  }
+
+  .hero__cta--primary:hover {
+    background: #c4081b;
+  }
+
+  .hero__cta--secondary {
+    border: 1.5px solid rgb(255 255 255 / 0.45);
+    background: transparent;
+    color: var(--hero-white);
+  }
+
+  .hero__cta--secondary:hover {
+    border-color: var(--hero-white);
+    background: var(--hero-white);
+    color: var(--hero-navy);
+  }
+
+  .hero__cta:focus-visible {
+    outline: 2px solid var(--hero-red);
+    outline-offset: 3px;
+  }
+
+  .hero__audience {
+    margin: 0;
+    padding-top: 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.58);
+  }
+
+  .hero__media {
+    position: relative;
+    width: 100%;
+    height: 55vh;
+    min-height: 26.25rem; /* 420px */
+    overflow: hidden;
+    background: var(--hero-navy);
+  }
+
+  .hero__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Tablet: 55% contenido / 45% fotografía */
+  @media (min-width: 768px) {
+    .hero__grid {
+      grid-template-columns: 55fr 45fr;
+      min-height: calc(100svh - var(--hero-header));
+    }
+
+    .hero__content {
+      gap: 1.85rem;
+      padding-block: clamp(3rem, 5vw, 5rem);
+    }
+
+    .hero__media {
+      height: auto;
+      min-height: 0;
+      align-self: stretch;
+    }
+  }
+
+  /* Desktop: 50% / 50% */
+  @media (min-width: 1024px) {
+    .hero {
+      --hero-header: 6rem;
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100svh - var(--hero-header));
+    }
+
+    .hero__content {
+      gap: 2rem;
+      padding-inline: clamp(3rem, 6vw, 5.5rem);
+    }
+
+    .hero__title {
+      font-size: clamp(3.75rem, 5.2vw, 5.75rem);
+    }
+  }
+
+  /* Evitar altura forzada excesiva en pantallas bajas */
+  @media (min-width: 768px) and (max-height: 720px) {
+    .hero__grid {
+      min-height: 0;
+    }
+
+    .hero__content {
+      padding-block: 2.5rem;
+    }
+
+    .hero__media {
+      min-height: 28rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__cta {
+      transition: none;
+    }
+  }
+</style>

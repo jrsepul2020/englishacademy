@@ -1,11 +1,35 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import HomeHeader from "../components/HomeHeader.astro";
+import HomeHero from "../components/HomeHero.astro";
+import HomeCourses from "../components/HomeCourses.astro";
+import HomeLevels from "../components/HomeLevels.astro";
+import HomeExams from "../components/HomeExams.astro";
+import HomeWhyUs from "../components/HomeWhyUs.astro";
+import HomeModalities from "../components/HomeModalities.astro";
+import HomeExperience from "../components/HomeExperience.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Educana Inglés"
+  description="Academia de inglés en Sevilla Este para niños, jóvenes y adultos, con preparación para los principales exámenes oficiales."
+>
+  <HomeHeader />
+  <main>
+    <HomeHero />
+    <HomeCourses />
+    <HomeLevels />
+    <HomeExams />
+    <HomeWhyUs />
+    <HomeModalities />
+    <HomeExperience />
+  </main>
+  <Footer />
 </Layout>
+
+
+
+
+
+

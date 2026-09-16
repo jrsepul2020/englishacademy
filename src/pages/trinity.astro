@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TrinityHeader from "../components/trinity/TrinityHeader.astro";
+import TrinityHero from "../components/trinity/TrinityHero.astro";
+import TrinityTypes from "../components/trinity/TrinityTypes.astro";
+import TrinityGESE from "../components/trinity/TrinityGESE.astro";
+import TrinityISE from "../components/trinity/TrinityISE.astro";
+import TrinityLevels from "../components/trinity/TrinityLevels.astro";
+import TrinityDigital from "../components/trinity/TrinityDigital.astro";
+import TrinityUses from "../components/trinity/TrinityUses.astro";
+import TrinityCenter from "../components/trinity/TrinityCenter.astro";
+import TrinityDates from "../components/trinity/TrinityDates.astro";
+import TrinityCTA from "../components/trinity/TrinityCTA.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Exámenes Trinity"
+  description="Centro examinador Trinity en Sevilla. Matricúlate en GESE, ISE e ISE Digital y consigue tu certificado oficial de inglés."
+>
+  <TrinityHeader />
+  <main>
+    <TrinityHero />
+    <TrinityTypes />
+    <TrinityGESE />
+    <TrinityISE />
+    <TrinityLevels />
+    <TrinityDigital />
+    <TrinityUses />
+    <TrinityCenter />
+    <TrinityDates />
+    <Footer variant="cta" />
+    <TrinityCTA />
+  </main>
+  <Footer variant="nav" />
+</Layout>

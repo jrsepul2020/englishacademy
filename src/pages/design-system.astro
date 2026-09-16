@@ -1,0 +1,423 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Container from "../components/Container.astro";
+import Button from "../components/Button.astro";
+import Badge from "../components/Badge.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+const palette = [
+  { name: "Navy", token: "--color-navy", hex: "#14213D", swatch: "bg-navy text-white" },
+  { name: "Red", token: "--color-red", hex: "#E50920", swatch: "bg-red text-white" },
+  { name: "Red dark", token: "--color-red-dark", hex: "#C4081B", swatch: "bg-red-dark text-white" },
+  { name: "Cream", token: "--color-cream", hex: "#F7F5EF", swatch: "bg-cream text-navy ring-1 ring-navy/10" },
+  { name: "White", token: "--color-white", hex: "#FFFFFF", swatch: "bg-white text-navy ring-1 ring-navy/10" },
+  { name: "Text", token: "--color-ink", hex: "#17202A", swatch: "bg-ink text-white" },
+  { name: "Muted", token: "--color-muted", hex: "#657080", swatch: "bg-muted text-white" },
+];
+
+const audiences = [
+  {
+    id: "kids-teens",
+    title: "Kids",
+    heading: "Inglés para niños",
+    description: "Bloque pensado para presentar el inglés en edades tempranas con un tono cercano, claro y visual.",
+    format: "Fotografía horizontal",
+  },
+  {
+    id: "teens",
+    title: "Teens",
+    heading: "Inglés para adolescentes",
+    description: "Espacio para mostrar grupos por nivel, objetivos académicos y preparación progresiva de exámenes.",
+    format: "Fotografía vertical",
+  },
+  {
+    id: "adultos",
+    title: "Adultos",
+    heading: "Inglés para adultos",
+    description: "Diseño preparado para horarios, metas concretas y contextos cotidianos o profesionales.",
+    format: "Fotografía horizontal",
+  },
+];
+
+const levels = [
+  { code: "A2", name: "Elemental", description: "Comunicación en situaciones cotidianas sencillas y predecibles." },
+  { code: "B1", name: "Intermedio", description: "Autonomía para viajar, estudiar y desenvolverse en el día a día." },
+  { code: "B2", name: "Intermedio alto", description: "Fluidez para debatir, argumentar y trabajar en inglés." },
+  { code: "C1", name: "Avanzado", description: "Dominio flexible del idioma en contextos académicos y profesionales." },
+];
+
+const exams = [
+  { name: "Trinity", detail: "Preparado para presentar certificación oficial con una estética clara y comercial." },
+  { name: "Cambridge", detail: "Tarjeta amplia para explicar niveles, calendarios o enfoque de preparación." },
+  { name: "Aptis", detail: "Bloque modular para mensajes directos y rápidos, con protagonismo tipográfico." },
+  { name: "EOI", detail: "Sistema visual sobrio para orientar preparación, objetivos y recorrido por niveles." },
+];
+
+const stats = [
+  { value: "3", label: "etapas formativas", description: "Kids, Teens y Adultos" },
+  { value: "4", label: "niveles clave", description: "A2, B1, B2 y C1" },
+  { value: "4", label: "vías de preparación", description: "Trinity, Cambridge, Aptis y EOI" },
+  { value: "1", label: "dirección visual", description: "Rojo de acción + navy de confianza" },
+];
+
+const photoFormats = [
+  { name: "Vertical", ratio: "aspect-[4/5]" },
+  { name: "Horizontal", ratio: "aspect-[16/10]" },
+  { name: "Cuadrada", ratio: "aspect-square" },
+];
+---
+
+<Layout
+  title="Design System"
+  description="Preview visual de Educana Inglés: sistema de color, jerarquía tipográfica, secciones editoriales y componentes base."
+>
+  <Header />
+
+  <main>
+    <section class="section-space pb-16 lg:pb-20">
+      <Container class="editorial-grid items-center">
+        <div class="flex max-w-2xl flex-col gap-7">
+          <span class="font-heading text-[0.72rem] font-semibold tracking-[0.18em] text-red uppercase">
+            Preview visual
+          </span>
+          <h1 class="text-balance-pretty font-heading text-hero font-semibold text-navy">
+            El sistema visual ya debe sentirse como una academia de inglés real.
+          </h1>
+          <p class="max-w-xl text-body-lg text-muted">
+            Esta página deja de parecer documentación técnica y pasa a comportarse como una
+            preview editorial: más aire, más jerarquía, más imagen y una identidad clara basada en
+            rojo y navy.
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <Button href="#contacto" size="lg">Prueba de nivel</Button>
+            <Button href="#base-visual" variant="secondary" size="lg">Ver base visual</Button>
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-[1.05fr_0.95fr]">
+          <div class="photo-placeholder photo-overlay aspect-[4/5]">
+            <div class="absolute inset-0 flex flex-col justify-between p-7 sm:p-8">
+              <span class="font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                Fotografía vertical
+              </span>
+              <div class="max-w-[14rem]">
+                <p class="font-heading text-2xl leading-tight font-semibold text-white sm:text-[2rem]">
+                  Placeholder hero para imagen protagonista.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="grid gap-5">
+            <div class="photo-placeholder photo-overlay aspect-square">
+              <div class="absolute inset-0 flex items-end p-6">
+                <span class="font-heading text-lg font-semibold text-white">Formato cuadrado</span>
+              </div>
+            </div>
+            <div class="surface-panel flex flex-col gap-4 p-6 sm:p-7">
+              <p class="font-heading text-[0.72rem] font-semibold tracking-[0.18em] text-red uppercase">
+                Dirección
+              </p>
+              <p class="text-xl leading-tight font-semibold text-navy">
+                Más editorial, menos dashboard. Más marca, menos demo técnica.
+              </p>
+              <p class="text-sm leading-7 text-muted">
+                Los bloques están pensados para que la futura Home tenga fotografía real, titulares
+                grandes y composición comercial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space bg-white" id="academia">
+      <Container class="editorial-grid items-center">
+        <div class="photo-placeholder photo-overlay aspect-[16/10]">
+          <div class="absolute inset-0 flex flex-col justify-end p-7 sm:p-8">
+            <span class="font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-white/70 uppercase">
+              Fotografía horizontal
+            </span>
+            <p class="mt-3 max-w-md font-heading text-[1.9rem] leading-tight font-semibold text-white sm:text-[2.35rem]">
+              Bloque preparado para metodología, profesores o academia.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6" id="metodologia">
+          <SectionHeading
+            eyebrow="Sección editorial clara"
+            title="Una composición amplia para explicar la propuesta académica con más elegancia."
+            description="Texto generoso, ritmo vertical y un soporte visual protagonista para construir confianza desde el primer scroll."
+          />
+          <div class="grid gap-4 sm:grid-cols-2" id="profesores">
+            <div class="surface-panel p-6">
+              <p class="font-heading text-xl font-semibold text-navy">Metodología</p>
+              <p class="mt-3 text-muted">
+                Área pensada para explicar cómo se organiza la experiencia de aprendizaje sin
+                saturar la página con elementos pequeños.
+              </p>
+            </div>
+            <div class="surface-panel p-6">
+              <p class="font-heading text-xl font-semibold text-navy">Profesores y academia</p>
+              <p class="mt-3 text-muted">
+                Bloque listo para introducir equipo, espacios y estilo docente con una estética más
+                comercial que corporativa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space" id="kids-teens">
+      <Container class="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Públicos"
+          title="Cards más grandes, más limpias y con imagen como punto de entrada."
+          description="Los bloques de Kids, Teens y Adultos dejan de ser piezas pequeñas de sistema y empiezan a parecer módulos reales de una landing."
+        />
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          {
+            audiences.map((audience) => (
+              <article id={audience.id} class="surface-panel overflow-hidden">
+                <div class={`photo-placeholder photo-overlay ${audience.format === "Fotografía vertical" ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+                  <div class="absolute inset-0 flex items-end p-6">
+                    <div class="space-y-2">
+                      <span class="font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                        {audience.format}
+                      </span>
+                      <p class="font-heading text-[1.9rem] leading-none font-semibold text-white">
+                        {audience.title}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-4 p-7 sm:p-8">
+                  <h3 class="font-heading text-[1.9rem] leading-none font-semibold tracking-[-0.03em] text-navy">
+                    {audience.heading}
+                  </h3>
+                  <p class="text-[1.02rem] leading-8 text-muted">{audience.description}</p>
+                  <a href="#contacto" class="font-heading text-sm font-semibold tracking-[0.04em] text-red uppercase">
+                    Ver enfoque
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space bg-navy text-white" id="examenes">
+      <Container class="flex flex-col gap-12">
+        <SectionHeading
+          tone="dark"
+          eyebrow="Exámenes"
+          title="El navy actúa como base de confianza para bloques de preparación oficial."
+          description="Sobre fondo oscuro, la tipografía gana presencia y el rojo se reserva para llamadas a la acción y pequeños acentos."
+        />
+
+        <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {
+              exams.map((exam) => (
+                <article class="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-7">
+                  <h3 class="font-heading text-[1.55rem] leading-none font-semibold tracking-[-0.03em] text-white">
+                    {exam.name}
+                  </h3>
+                  <p class="mt-4 text-[1rem] leading-7 text-white/72">{exam.detail}</p>
+                </article>
+              ))
+            }
+          </div>
+
+          <div class="photo-placeholder photo-overlay aspect-[5/4]">
+            <div class="absolute inset-0 flex flex-col justify-between p-7 sm:p-8">
+              <span class="font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                Fotografía horizontal
+              </span>
+              <p class="max-w-sm font-heading text-[2rem] leading-tight font-semibold text-white">
+                Placeholder para imagen de examen, aula o sesión de speaking.
+              </p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space" id="niveles">
+      <Container class="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Niveles"
+          title="Del A2 al C1 con una jerarquía más clara y menos sensación de cuadrícula técnica."
+          description="Cada nivel se presenta como una pieza editorial compacta, con el código como ancla visual y texto suficiente para ganar peso."
+        />
+
+        <div class="grid gap-5 lg:grid-cols-4">
+          {
+            levels.map((level) => (
+              <article class="surface-panel min-h-[17rem] p-7 sm:p-8">
+                <div class="flex h-full flex-col justify-between gap-6">
+                  <div class="space-y-3">
+                    <span class="font-heading text-[3rem] leading-none font-semibold tracking-[-0.05em] text-red">
+                      {level.code}
+                    </span>
+                    <h3 class="font-heading text-2xl font-semibold tracking-[-0.03em] text-navy">
+                      {level.name}
+                    </h3>
+                  </div>
+                  <p class="text-[1rem] leading-8 text-muted">{level.description}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space bg-white">
+      <Container class="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Estadísticas"
+          title="Un bloque de datos útil sin inventar cifras ni perder tono de marca."
+          description="Las métricas se apoyan en información real del alcance actual del sitio: etapas, niveles y vías de preparación."
+        />
+
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {
+            stats.map((stat) => (
+              <div class="surface-panel p-7 sm:p-8">
+                <p class="font-heading text-[4rem] leading-none font-semibold tracking-[-0.06em] text-red">
+                  {stat.value}
+                </p>
+                <p class="mt-4 font-heading text-2xl leading-tight font-semibold tracking-[-0.03em] text-navy">
+                  {stat.label}
+                </p>
+                <p class="mt-3 text-[1rem] leading-7 text-muted">{stat.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <section class="section-space">
+      <Container class="editorial-grid items-center">
+        <div class="flex flex-col gap-6">
+          <SectionHeading
+            eyebrow="Sistema de fotografía"
+            title="La futura Home necesita imagen vertical, horizontal y cuadrada desde el primer día."
+            description="Aquí se definen formatos grandes para preparar la presencia de fotografía real sin depender todavía de material externo."
+          />
+          <div class="flex flex-wrap gap-3">
+            <Badge variant="red">Imagen protagonista</Badge>
+            <Badge variant="outline">Uso puntual</Badge>
+            <Badge variant="yellow">Acento auxiliar</Badge>
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          {
+            photoFormats.map((format, index) => (
+              <div class:list={[index === 0 ? "sm:row-span-2" : "", "photo-placeholder photo-overlay overflow-hidden rounded-card", format.ratio]}>
+                <div class="absolute inset-0 flex items-end p-6 sm:p-7">
+                  <div>
+                    <span class="font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-white/70 uppercase">
+                      Placeholder visual
+                    </span>
+                    <p class="mt-2 font-heading text-[1.75rem] leading-none font-semibold text-white sm:text-[2rem]">
+                      {format.name}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <section class="bg-red py-20 text-white sm:py-24" id="contacto">
+      <Container class="flex flex-col items-start gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <p class="font-heading text-[0.72rem] font-semibold tracking-[0.18em] text-white/70 uppercase">
+            CTA roja
+          </p>
+          <h2 class="text-balance-pretty font-heading text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.05em] text-white sm:text-[3.2rem] lg:text-[4rem]">
+            El rojo toma el protagonismo cuando la página necesita acción inmediata.
+          </h2>
+          <p class="max-w-2xl text-[1.05rem] leading-8 text-white/82 sm:text-lg">
+            Este bloque está preparado para cierres comerciales, contacto o prueba de nivel, con un
+            lenguaje visual muy directo y mucha presencia.
+          </p>
+        </div>
+        <Button href="#base-visual" variant="secondary" size="lg" class="border-white/70 bg-white text-red hover:border-white hover:bg-cream hover:text-red-dark">
+          Revisar sistema
+        </Button>
+      </Container>
+    </section>
+
+    <section class="section-space" id="base-visual">
+      <Container class="flex flex-col gap-12">
+        <SectionHeading
+          eyebrow="Base visual"
+          title="Color, tipografía y componentes siguen presentes, pero integrados en una preview más real."
+          description="La base del sistema se muestra sin romper la experiencia comercial: paleta protagonista, tipografía editorial y botones preparados para producción."
+        />
+
+        <div class="grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+          <div class="surface-panel p-7 sm:p-8">
+            <div class="grid gap-4 sm:grid-cols-2">
+              {
+                palette.map((color) => (
+                  <div class="overflow-hidden rounded-[1.15rem] bg-cream/30 ring-1 ring-navy/8">
+                    <div class:list={["flex h-28 items-end p-5", color.swatch]}>
+                      <div>
+                        <p class="font-heading text-lg font-semibold">{color.name}</p>
+                        <p class="mt-1 font-mono text-xs opacity-80">{color.hex}</p>
+                      </div>
+                    </div>
+                    <div class="px-5 py-4">
+                      <p class="font-mono text-xs text-muted">{color.token}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="grid gap-6">
+            <div class="surface-panel p-7 sm:p-8">
+              <p class="font-heading text-[0.72rem] font-semibold tracking-[0.18em] text-red uppercase">
+                Tipografía
+              </p>
+              <h2 class="mt-4 font-heading text-display font-semibold text-navy">
+                Titulares grandes y editoriales.
+              </h2>
+              <p class="mt-4 max-w-xl text-body-lg text-muted">
+                Plus Jakarta Sans gana peso en headings y Inter mantiene la lectura cómoda en
+                bloques amplios de contenido.
+              </p>
+            </div>
+
+            <div class="surface-panel p-7 sm:p-8">
+              <p class="font-heading text-[0.72rem] font-semibold tracking-[0.18em] text-red uppercase">
+                Botones
+              </p>
+              <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                <Button size="lg">Prueba de nivel</Button>
+                <Button variant="secondary" size="lg">Ver metodología</Button>
+                <Button variant="outline" size="lg">Explorar secciones</Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

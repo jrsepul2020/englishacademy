@@ -1,0 +1,82 @@
+---
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+import { Menu, X } from "lucide-astro";
+
+const navLinks = [
+  { label: "Kids & Teens", href: "#kids-teens" },
+  { label: "Adultos", href: "#adultos" },
+  { label: "Niveles", href: "#niveles" },
+  { label: "Exámenes", href: "#examenes" },
+  { label: "Metodología", href: "#metodologia" },
+  { label: "Academia", href: "#academia" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-navy/8 bg-cream/92 backdrop-blur-md">
+  <Container class="flex items-center justify-between py-5 lg:py-6">
+    <a href="/" class="font-heading text-[1.7rem] font-extrabold tracking-[-0.04em] text-navy sm:text-[2rem]">
+      Educana <span class="text-red">Inglés</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-ink/78 hover:text-red">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="#contacto" size="md" class="min-w-[13rem]">Prueba de nivel</Button>
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-navy/10 text-navy hover:bg-white lg:hidden"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <Menu class="h-6 w-6" data-icon-open />
+      <X class="hidden h-6 w-6" data-icon-close />
+    </button>
+  </Container>
+
+  <div id="mobile-menu" class="hidden border-t border-navy/10 lg:hidden" data-menu-panel>
+    <Container as="nav" class="flex flex-col gap-2 py-5" aria-label="Navegación móvil">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-2xl px-4 py-3 font-heading text-lg font-medium tracking-[-0.02em] text-ink/80 hover:bg-white hover:text-red"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <Button href="#contacto" size="md" class="mt-2 w-full justify-center">
+        Prueba de nivel
+      </Button>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
+  const iconOpen = toggle?.querySelector("[data-icon-open]");
+  const iconClose = toggle?.querySelector("[data-icon-close]");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = panel?.classList.contains("hidden") === false;
+    panel?.classList.toggle("hidden");
+    iconOpen?.classList.toggle("hidden");
+    iconClose?.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+  });
+</script>

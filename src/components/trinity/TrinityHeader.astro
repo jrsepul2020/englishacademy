@@ -1,0 +1,221 @@
+---
+/**
+ * Header específico página Trinity (no modifica HomeHeader)
+ */
+import { Menu, X } from "lucide-astro";
+
+const navLinks = [
+  { label: "Tipos", href: "#trinity-tipos" },
+  { label: "GESE", href: "#trinity-gese" },
+  { label: "ISE", href: "#trinity-ise" },
+  { label: "ISE Digital", href: "#trinity-digital" },
+  { label: "Convocatorias", href: "#trinity-convocatorias" },
+];
+---
+
+<header class="thead sticky top-0 z-50 border-b border-navy/8 bg-cream/92 backdrop-blur-md">
+  <div class="thead__shell">
+    <a href="/" class="thead__brand">
+      Educana<span class="text-red"> Inglés</span>
+    </a>
+
+    <nav class="thead__nav" aria-label="Navegación Trinity">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="thead__link">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="thead__actions">
+      <a href="#trinity-centro" class="thead__cta">Solicitar matrícula</a>
+      <button
+        type="button"
+        class="thead__menu-btn"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="trinity-mobile-menu"
+        data-trinity-menu-toggle
+      >
+        <Menu class="h-5 w-5" data-icon-open />
+        <X class="hidden h-5 w-5" data-icon-close />
+      </button>
+    </div>
+  </div>
+
+  <div id="trinity-mobile-menu" class="thead__panel hidden" data-trinity-menu-panel>
+    <nav class="thead__panel-nav" aria-label="Navegación Trinity móvil">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="thead__panel-link" data-trinity-menu-link>
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#trinity-centro" class="thead__panel-cta" data-trinity-menu-link>
+        Solicitar matrícula
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-trinity-menu-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-trinity-menu-panel]");
+  const iconOpen = toggle?.querySelector("[data-icon-open]");
+  const iconClose = toggle?.querySelector("[data-icon-close]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-trinity-menu-link]");
+
+  const setMenuState = (open: boolean) => {
+    panel?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = panel?.classList.contains("hidden") === false;
+    setMenuState(!isOpen);
+  });
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => setMenuState(false));
+  });
+</script>
+
+<style>
+  .thead__shell {
+    width: min(78rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .thead__brand {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #14213d;
+    text-decoration: none;
+  }
+
+  .thead__nav {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .thead__link {
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: rgb(23 32 42 / 0.8);
+    text-decoration: none;
+  }
+
+  .thead__link:hover {
+    color: #e50920;
+  }
+
+  .thead__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .thead__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: #e50920;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .thead__cta:hover {
+    background: #c4081b;
+  }
+
+  .thead__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgb(20 33 61 / 0.1);
+    background: transparent;
+    color: #14213d;
+    cursor: pointer;
+  }
+
+  .thead__panel {
+    border-top: 1px solid rgb(20 33 61 / 0.1);
+    background: rgb(247 245 239 / 0.98);
+  }
+
+  .thead__panel-nav {
+    width: min(78rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-block: 1rem;
+  }
+
+  .thead__panel-link {
+    padding: 0.75rem 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #14213d;
+    text-decoration: none;
+  }
+
+  .thead__panel-cta {
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    border-radius: 999px;
+    background: #e50920;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (min-width: 1024px) {
+    .thead__shell {
+      padding-block: 1.25rem;
+    }
+
+    .thead__nav {
+      display: flex;
+    }
+
+    .thead__menu-btn {
+      display: none;
+    }
+
+    .thead__cta {
+      min-height: 3.25rem;
+      padding-inline: 1.4rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>

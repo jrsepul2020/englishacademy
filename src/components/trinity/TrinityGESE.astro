@@ -1,0 +1,203 @@
+---
+/**
+ * Bloque GESE — progresión Grade 1→12
+ */
+const grades = Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`);
+const cefr = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"];
+---
+
+<section id="trinity-gese" class="tg section-space" aria-labelledby="trinity-gese-heading">
+  <div class="tg__shell">
+    <div class="tg__grid">
+      <div class="tg__copy">
+        <p class="tg__eyebrow">GESE</p>
+        <h2 id="trinity-gese-heading" class="tg__title">
+          GESE: demuestra tu nivel hablando inglés.
+        </h2>
+        <p class="tg__lead">
+          Los Graded Examinations in Spoken English (GESE) son exámenes individuales que evalúan
+          las habilidades de speaking y listening.
+        </p>
+
+        <div class="tg__progress" aria-label="Progresión Grade 1 a Grade 12">
+          <div class="tg__rail">
+            <span class="tg__start">Grade 1</span>
+            <span class="tg__line" aria-hidden="true" />
+            <span class="tg__end">Grade 12</span>
+          </div>
+          <ul class="tg__grades">
+            {
+              grades.map((g) => (
+                <li>
+                  <span class="tg__dot" aria-hidden="true" />
+                  <span class="tg__grade">{g.replace("Grade ", "G")}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="tg__cefr">{cefr.join(" · ")}</p>
+        </div>
+      </div>
+
+      <div class="tg__media">
+        <img
+          src="/images/trinity/trinity-gese.jpg"
+          alt="Práctica de speaking para examen GESE Trinity"
+          width="1200"
+          height="1400"
+          class="tg__img"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tg {
+    --tg-purple: #662482;
+    --tg-purple-mid: #7a3599;
+    --tg-purple-deep: #4a1a5c;
+    background: var(--tg-purple);
+    color: #fff;
+  }
+
+  .tg__shell {
+    width: min(78rem, 92vw);
+    margin-inline: auto;
+  }
+
+  .tg__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .tg__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .tg__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  .tg__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .tg__lead {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .tg__progress {
+    margin-top: 1rem;
+    padding: 1.5rem 1.35rem;
+    border-radius: 1.25rem;
+    background: var(--tg-purple-deep);
+  }
+
+  .tg__rail {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .tg__line {
+    flex: 1;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--tg-purple-mid);
+  }
+
+  .tg__grades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.65rem 0.35rem;
+  }
+
+  .tg__grades li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .tg__dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #f49b00;
+  }
+
+  .tg__grade {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .tg__cefr {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.65);
+    text-align: center;
+  }
+
+  .tg__media {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    min-height: 18rem;
+    background: var(--tg-purple-deep);
+  }
+
+  .tg__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (min-width: 900px) {
+    .tg__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+    }
+
+    .tg__img {
+      min-height: 28rem;
+    }
+  }
+</style>

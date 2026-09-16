@@ -1,0 +1,196 @@
+---
+/**
+ * Trinity Hero — split editorial 50/50
+ */
+---
+
+<section id="trinity-hero" class="th" aria-labelledby="trinity-hero-heading">
+  <div class="th__grid">
+    <div class="th__content">
+      <p class="th__eyebrow">Exámenes Trinity</p>
+      <h1 id="trinity-hero-heading" class="th__title">
+        Consigue tu certificado oficial de inglés con Trinity.
+      </h1>
+      <p class="th__lead">
+        Matricúlate y realiza tu examen oficial Trinity en nuestro centro examinador en Sevilla.
+      </p>
+      <div class="th__actions">
+        <a href="#trinity-centro" class="th__cta th__cta--primary">
+          Matricúlate en Trinity <span aria-hidden="true">→</span>
+        </a>
+        <a href="#trinity-convocatorias" class="th__cta th__cta--secondary">Ver convocatorias</a>
+      </div>
+      <p class="th__tags">GESE · ISE · ISE Digital</p>
+    </div>
+    <div class="th__media">
+      <img
+        src="/images/trinity/trinity-hero.jpg"
+        alt="Preparación para examen oficial Trinity en Academia Educana Sevilla"
+        width="1400"
+        height="1600"
+        class="th__img"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .th {
+    --th-purple: #662482;
+    --th-purple-deep: #4a1a5c;
+    --th-red: #e50920;
+    background: var(--th-purple);
+    color: #fff;
+  }
+
+  .th__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .th__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: clamp(2.75rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+    background: var(--th-purple);
+  }
+
+  .th__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .th__title {
+    margin: 0;
+    max-width: 14ch;
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .th__lead {
+    margin: 0;
+    max-width: 30rem;
+    font-size: clamp(1.05rem, 2vw, 1.15rem);
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .th__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.35rem;
+  }
+
+  .th__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .th__cta--primary {
+    background: var(--th-red);
+    color: #fff;
+  }
+
+  .th__cta--primary:hover {
+    background: #c4081b;
+  }
+
+  .th__cta--secondary {
+    border: 1.5px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+    background: transparent;
+  }
+
+  .th__cta--secondary:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--th-purple);
+  }
+
+  .th__tags {
+    margin: 0;
+    padding-top: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .th__media {
+    min-height: 18rem;
+    height: 55vh;
+    overflow: hidden;
+    background: var(--th-purple-deep);
+  }
+
+  .th__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .th__cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 900px) {
+    .th__grid {
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100svh - 5.75rem);
+    }
+
+    .th__media {
+      height: auto;
+      min-height: 0;
+      align-self: stretch;
+    }
+
+    .th__content {
+      padding-inline: clamp(2.5rem, 5vw, 4.5rem);
+      gap: 1.75rem;
+    }
+  }
+
+  @media (min-width: 900px) and (max-height: 720px) {
+    .th__grid {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .th__cta {
+      transition: none;
+    }
+  }
+</style>

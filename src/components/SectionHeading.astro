@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  as?: "h1" | "h2" | "h3";
+  tone?: "light" | "dark";
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  as: Tag = "h2",
+  tone = "light",
+  class: className = "",
+} = Astro.props;
+
+const alignment = align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
+const titleColor = tone === "dark" ? "text-white" : "text-navy";
+const descriptionColor = tone === "dark" ? "text-white/70" : "text-muted";
+const eyebrowColor = tone === "dark" ? "text-white/70" : "text-red";
+---
+
+<div class:list={["flex max-w-3xl flex-col gap-4", alignment, className]}>
+  {
+    eyebrow && (
+      <span class:list={["font-heading text-[0.72rem] font-semibold tracking-[0.18em] uppercase", eyebrowColor]}>
+        {eyebrow}
+      </span>
+    )
+  }
+  <Tag
+    class:list={[
+      "text-balance-pretty font-heading text-[2.3rem] leading-[1.02] font-semibold tracking-[-0.04em] sm:text-[3rem] lg:text-[3.6rem]",
+      titleColor,
+    ]}
+  >
+    {title}
+  </Tag>
+  {description && <p class:list={["max-w-2xl text-[1.05rem] leading-8 sm:text-lg", descriptionColor]}>{description}</p>}
+</div>

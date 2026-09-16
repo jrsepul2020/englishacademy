@@ -1,0 +1,80 @@
+---
+import Container from "./Container.astro";
+---
+
+<section id="experiencia" class="bg-[#DDDB04] text-[#14213D] section-space border-t border-navy/10 relative overflow-hidden">
+  <Container class="flex flex-col gap-12 sm:gap-16">
+    <!-- Header / Eyebrow -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-[#14213D]"></span>
+        <span class="font-heading text-[0.72rem] font-bold tracking-[0.18em] text-[#14213D] uppercase">
+          TRAYECTORIA Y CONFIANZA
+        </span>
+      </div>
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#14213D] tracking-[-0.04em]">
+        Experiencia que se nota.
+      </h2>
+    </div>
+
+    <!-- Editorial Horizontal & Asymmetrical Stat Display -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Main Giant Stat: 6.796+ (occupies 8 columns on desktop) -->
+      <div class="lg:col-span-8 flex flex-col justify-center">
+        <!-- CSS Graphic Line & Dot -->
+        <div class="flex items-center gap-3 mb-4" aria-hidden="true">
+          <div class="h-1.5 w-16 bg-[#14213D] rounded-full"></div>
+          <div class="h-1.5 w-1.5 bg-[#93C020] rounded-full"></div>
+        </div>
+
+        <!-- Giant Number 6.796+ -->
+        <span class="font-heading font-black text-6xl sm:text-8xl lg:text-[9.5rem] leading-none text-[#14213D] tracking-[-0.06em] block select-none">
+          6.796+
+        </span>
+
+        <!-- Label -->
+        <h3 class="font-heading font-extrabold text-xl sm:text-2xl lg:text-3xl text-[#14213D] tracking-[0.02em] uppercase mt-4 leading-tight">
+          ESTUDIANTES HAN PASADO POR EDUCANA
+        </h3>
+
+        <!-- Subtitle Phrase -->
+        <p class="font-body text-[#14213D]/85 text-lg sm:text-xl font-medium mt-4 max-w-xl leading-relaxed">
+          Una experiencia construida alumno a alumno.
+        </p>
+      </div>
+
+      <!-- Secondary Stat: 20+ AÑOS (occupies 4 columns on desktop) -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        <article class="bg-[#F7F5EF] text-[#14213D] rounded-[32px] p-8 sm:p-10 border border-navy/12 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="font-heading font-black text-5xl sm:text-6xl lg:text-7xl text-[#14213D] tracking-[-0.05em] leading-none">
+              20+
+            </span>
+            <span class="font-heading font-extrabold text-sm sm:text-base tracking-wider uppercase text-[#14213D] mt-1">
+              AÑOS ENSEÑANDO INGLÉS
+            </span>
+          </div>
+
+          <p class="text-[#14213D]/80 text-sm leading-relaxed font-medium">
+            Impartiendo clases y formando generaciones en nuestra academia de Sevilla Este.
+          </p>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-navy/10">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#93C020]" aria-hidden="true"></span>
+            <span class="font-heading text-xs font-bold text-[#14213D]/70 uppercase tracking-wider">
+              Sevilla Este
+            </span>
+          </div>
+        </article>
+
+        <!-- Complementary Team Highlight Block -->
+        <div class="bg-[#14213D] text-white rounded-[24px] p-6 sm:p-7 flex items-center gap-4">
+          <div class="w-4 h-4 rounded-full bg-[#93C020] shrink-0" aria-hidden="true"></div>
+          <p class="font-heading font-bold text-sm sm:text-base text-white leading-snug">
+            Profesores titulados, bilingües y con experiencia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,382 @@
+---
+/**
+ * Niveles CEFR — cards de color modernas
+ * Paleta secundaria Educana (saturada, sin pasteles pálidos)
+ */
+import Container from "./Container.astro";
+
+const levels = [
+  {
+    code: "A2",
+    name: "Elemental",
+    description: "Construye una base sólida para comunicarte con claridad en situaciones cotidianas.",
+    step: "01",
+    color: "#F49B00",
+    ink: "#14213D",
+    muted: "rgb(20 33 61 / 0.78)",
+  },
+  {
+    code: "B1",
+    name: "Intermedio",
+    description: "Gana autonomía para desenvolverte en viajes, estudio y entornos personales.",
+    step: "02",
+    color: "#BD1523",
+    ink: "#FFFFFF",
+    muted: "rgb(255 255 255 / 0.82)",
+  },
+  {
+    code: "B2",
+    name: "Intermedio alto",
+    description: "Debate, argumenta y exprésate con fluidez y precisión en contextos exigentes.",
+    step: "03",
+    color: "#D60A51",
+    ink: "#FFFFFF",
+    muted: "rgb(255 255 255 / 0.82)",
+  },
+  {
+    code: "C1",
+    name: "Avanzado",
+    description: "Dominio natural, flexible y riguroso del idioma en cualquier ámbito profesional o académico.",
+    step: "04",
+    color: "#1C70B7",
+    ink: "#FFFFFF",
+    muted: "rgb(255 255 255 / 0.82)",
+  },
+];
+---
+
+<section id="niveles" class="levels section-space" aria-labelledby="levels-heading">
+  <Container class="levels__inner">
+    <header class="levels__header">
+      <div class="levels__intro">
+        <p class="levels__eyebrow">Niveles de inglés</p>
+        <h2 id="levels-heading" class="levels__title">
+          Desde tu primer paso hasta dominar el idioma.
+        </h2>
+        <p class="levels__lead">
+          Trabajamos desde A2 hasta C1, adaptando las clases al nivel y a los objetivos de cada alumno.
+        </p>
+      </div>
+
+      <a href="#contacto" class="levels__cta">
+        Prueba de nivel gratuita <span aria-hidden="true">→</span>
+      </a>
+    </header>
+
+    <ol class="levels__grid" aria-label="Progresión de niveles CEFR">
+      {
+        levels.map((level, index) => (
+          <li
+            class:list={["levels__item", `levels__item--${index + 1}`]}
+          >
+            <article
+              class="level-card"
+              style={`--card-bg: ${level.color}; --card-ink: ${level.ink}; --card-muted: ${level.muted};`}
+            >
+              <div class="level-card__top">
+                <span class="level-card__step">Nivel {level.step}</span>
+                <span class="level-card__mark" aria-hidden="true" />
+              </div>
+
+              <div class="level-card__main">
+                <p class="level-card__code">{level.code}</p>
+                <h3 class="level-card__name">{level.name}</h3>
+                <p class="level-card__text">{level.description}</p>
+              </div>
+
+              <div class="level-card__foot" aria-hidden="true">
+                <span class="level-card__bar" />
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="levels__footnote">
+      <span class="levels__footnote-label">¿No sabes cuál es tu nivel?</span>
+      <a href="#contacto" class="levels__footnote-link">
+        Haz nuestra prueba de nivel <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </Container>
+</section>
+
+<style>
+  .levels {
+    --levels-navy: #14213d;
+    --levels-cream: #f7f5ef;
+    --levels-red: #e50920;
+    background: var(--levels-navy);
+    color: #ffffff;
+  }
+
+  .levels__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .levels__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    max-width: 42rem;
+  }
+
+  .levels__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .levels__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e50920;
+  }
+
+  .levels__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .levels__lead {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .levels__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: var(--levels-red);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+  }
+
+  .levels__cta:hover {
+    background: #c4081b;
+  }
+
+  .levels__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .level-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 18.5rem;
+    height: 100%;
+    padding: 1.55rem 1.5rem 1.45rem;
+    border-radius: 1.5rem;
+    background: var(--card-bg);
+    color: var(--card-ink);
+    transition: transform 200ms ease;
+  }
+
+  .level-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .level-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .level-card__step {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(20 33 61 / 0.12);
+    color: var(--card-ink);
+  }
+
+  .level-card__mark {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+    background: var(--card-ink);
+    opacity: 0.35;
+  }
+
+  .level-card__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .level-card__code {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--card-ink);
+  }
+
+  .level-card__name {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--card-ink);
+  }
+
+  .level-card__text {
+    margin: 0.35rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--card-muted);
+  }
+
+  .level-card__foot {
+    padding-top: 0.25rem;
+  }
+
+  .level-card__bar {
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--card-ink);
+    opacity: 0.35;
+  }
+
+  .levels__footnote {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+  }
+
+  .levels__footnote-label {
+    font-size: 0.98rem;
+    color: rgb(255 255 255 / 0.65);
+  }
+
+  .levels__footnote-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--levels-red);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .levels__footnote-link:hover {
+    color: #ffffff;
+  }
+
+  .levels__cta:focus-visible,
+  .levels__footnote-link:focus-visible {
+    outline: 2px solid var(--levels-red);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    .levels__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .levels__header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      max-width: none;
+      gap: 2rem;
+    }
+
+    .levels__intro {
+      max-width: 40rem;
+    }
+
+    .levels__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: start;
+      padding-bottom: 2rem;
+    }
+
+    /* Ligero desfase editorial */
+    .levels__item--2 {
+      margin-top: 0.65rem;
+    }
+
+    .levels__item--3 {
+      margin-top: 1.25rem;
+    }
+
+    .levels__item--4 {
+      margin-top: 1.85rem;
+    }
+
+    .level-card {
+      min-height: 22rem;
+      padding: 1.65rem 1.45rem 1.5rem;
+    }
+
+    .level-card__code {
+      font-size: clamp(3.75rem, 4.2vw, 4.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .level-card,
+    .levels__cta,
+    .levels__footnote-link {
+      transition: none;
+    }
+
+    .level-card:hover {
+      transform: none;
+    }
+  }
+</style>

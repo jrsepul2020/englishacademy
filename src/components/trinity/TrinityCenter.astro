@@ -1,0 +1,139 @@
+---
+/**
+ * Centro examinador Trinity — CTA de matrícula
+ */
+---
+
+<section id="trinity-centro" class="tc section-space" aria-labelledby="trinity-centro-heading">
+  <div class="tc__shell">
+    <p class="tc__eyebrow">Centro examinador</p>
+    <h2 id="trinity-centro-heading" class="tc__title">
+      Matricúlate en nuestro centro examinador.
+    </h2>
+    <div class="tc__copy">
+      <p>
+        Si ya tienes el nivel de inglés que necesitas, no esperes más para conseguir tu
+        certificación.
+      </p>
+      <p>
+        Como centro examinador Trinity, ponemos a tu disposición las convocatorias disponibles y te
+        facilitamos el proceso de matrícula.
+      </p>
+    </div>
+    <div class="tc__actions">
+      <a href="#trinity-cta" class="tc__cta tc__cta--primary">
+        Solicitar matrícula <span aria-hidden="true">→</span>
+      </a>
+      <a href="#trinity-convocatorias" class="tc__cta tc__cta--secondary">Consultar convocatorias</a>
+    </div>
+    <p class="tc__meta">Exámenes Trinity College London · Sevilla · ISE / GESE</p>
+  </div>
+</section>
+
+<style>
+  .tc {
+    background: #3d1650;
+    color: #fff;
+  }
+
+  .tc__shell {
+    width: min(48rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .tc__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.65);
+  }
+
+  .tc__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .tc__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .tc__copy p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .tc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .tc__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.35rem;
+    padding: 0.9rem 1.7rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .tc__cta--primary {
+    background: #e50920;
+    color: #fff;
+  }
+
+  .tc__cta--primary:hover {
+    background: #c4081b;
+  }
+
+  .tc__cta--secondary {
+    border: 1.5px solid rgb(255 255 255 / 0.4);
+    color: #fff;
+  }
+
+  .tc__cta--secondary:hover {
+    background: #fff;
+    color: #3d1650;
+    border-color: #fff;
+  }
+
+  .tc__meta {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  .tc__cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+</style>

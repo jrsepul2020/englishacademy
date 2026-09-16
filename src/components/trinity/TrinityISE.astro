@@ -1,0 +1,267 @@
+---
+/**
+ * Bloque ISE — cuatro destrezas + módulos
+ */
+const skills = [
+  { name: "Speaking", description: "Expresión e interacción oral." },
+  { name: "Listening", description: "Comprensión auditiva." },
+  { name: "Reading", description: "Comprensión lectora." },
+  { name: "Writing", description: "Expresión escrita." },
+];
+
+const modules = [
+  {
+    name: "Speaking & Listening",
+    description:
+      "Evalúa tu capacidad para comprender e interactuar en inglés en situaciones comunicativas reales.",
+  },
+  {
+    name: "Reading & Writing",
+    description:
+      "Evalúa tu capacidad para comprender textos y expresarte por escrito de manera clara y estructurada.",
+  },
+];
+---
+
+<section id="trinity-ise" class="ti section-space" aria-labelledby="trinity-ise-heading">
+  <div class="ti__shell">
+    <header class="ti__header">
+      <p class="ti__eyebrow">ISE</p>
+      <h2 id="trinity-ise-heading" class="ti__title">ISE: acredita las cuatro destrezas.</h2>
+    </header>
+
+    <ul class="ti__skills">
+      {
+        skills.map((skill) => (
+          <li class="ti-skill">
+            <p class="ti-skill__name">{skill.name}</p>
+            <p class="ti-skill__text">{skill.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ti__modules">
+      {
+        modules.map((mod) => (
+          <article class="ti-mod">
+            <h3 class="ti-mod__name">{mod.name}</h3>
+            <p class="ti-mod__text">{mod.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="ti__advantage" aria-label="Ventaja de examinarse por módulos">
+      <p class="ti__advantage-label">Puedes examinarte por módulos.</p>
+      <p class="ti__advantage-text">
+        Si suspendes uno de los módulos, conservas el módulo aprobado y puedes presentarte
+        posteriormente al módulo que necesites.
+      </p>
+
+      <div class="ti__formula" aria-hidden="true">
+        <div class="ti__chip ti__chip--ok">Módulo aprobado ✓</div>
+        <span class="ti__op">+</span>
+        <div class="ti__chip">Módulo pendiente</div>
+        <span class="ti__op">=</span>
+        <div class="ti__chip ti__chip--result">Certificación completa</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .ti {
+    background: #f7f5ef;
+  }
+
+  .ti__shell {
+    width: min(78rem, 92vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .ti__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 36rem;
+  }
+
+  .ti__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #662482;
+  }
+
+  .ti__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #14213d;
+  }
+
+  .ti__skills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .ti-skill {
+    padding: 1.5rem 1.35rem;
+    border-radius: 1.25rem;
+    background: #662482;
+    color: #fff;
+    min-height: 9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.45rem;
+  }
+
+  .ti-skill:nth-child(2) {
+    background: #581d73;
+  }
+
+  .ti-skill:nth-child(3) {
+    background: #4a1a5c;
+  }
+
+  .ti-skill:nth-child(4) {
+    background: #7a3599;
+  }
+
+  .ti-skill__name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .ti-skill__text {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .ti__modules {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ti-mod {
+    padding: 1.5rem 1.4rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    border: 1px solid rgb(20 33 61 / 0.08);
+  }
+
+  .ti-mod__name {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #14213d;
+  }
+
+  .ti-mod__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #657080;
+  }
+
+  .ti__advantage {
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.25rem;
+    background: #14213d;
+    color: #fff;
+  }
+
+  .ti__advantage-label {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .ti__advantage-text {
+    margin: 0;
+    max-width: 42rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .ti__formula {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ti__chip {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
+
+  .ti__chip--ok {
+    background: #009f99;
+  }
+
+  .ti__chip--result {
+    background: #e50920;
+  }
+
+  .ti__op {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  @media (min-width: 640px) {
+    .ti__skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .ti__skills {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ti-skill {
+      min-height: 12rem;
+    }
+
+    .ti__modules {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+</style>

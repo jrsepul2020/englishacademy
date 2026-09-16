@@ -1,0 +1,105 @@
+---
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+import { Menu, X } from "lucide-astro";
+
+const navLinks = [
+  { label: "Cursos", href: "#cursos" },
+  { label: "Exámenes", href: "#examenes" },
+  { label: "Trinity", href: "/trinity" },
+  { label: "Niveles", href: "#niveles" },
+  { label: "Metodología", href: "#metodologia" },
+  { label: "Academia", href: "#academia" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-navy/8 bg-cream/92 backdrop-blur-md">
+  <Container class="flex items-center justify-between gap-3 py-4 sm:gap-4 sm:py-5 lg:py-6">
+    <a href="/" class="shrink-0 font-heading text-[1.65rem] font-extrabold tracking-[-0.05em] text-navy sm:text-[1.9rem]">
+      Educana<span class="text-red"> Inglés</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-heading text-[0.95rem] font-medium tracking-[-0.01em] text-ink/80 hover:text-red"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <Button
+        href="#hero"
+        size="md"
+        class="min-h-11 px-4 text-[0.82rem] sm:min-h-[52px] sm:px-6 sm:text-sm"
+      >
+        Prueba de nivel
+      </Button>
+
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/10 text-navy hover:bg-white lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-home-menu-toggle
+      >
+        <Menu class="h-5 w-5" data-icon-open />
+        <X class="hidden h-5 w-5" data-icon-close />
+      </button>
+    </div>
+  </Container>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-navy/10 bg-cream/96 lg:hidden"
+    data-home-menu-panel
+  >
+    <Container as="nav" class="flex flex-col gap-2 py-5" aria-label="Navegación móvil">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-2xl px-4 py-3 font-heading text-lg font-medium tracking-[-0.02em] text-ink/82 hover:bg-white hover:text-red"
+            data-home-menu-link
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <Button href="#hero" size="md" class="mt-2 w-full justify-center">
+        Prueba de nivel
+      </Button>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-home-menu-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-home-menu-panel]");
+  const iconOpen = toggle?.querySelector("[data-icon-open]");
+  const iconClose = toggle?.querySelector("[data-icon-close]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-home-menu-link]");
+
+  const setMenuState = (open: boolean) => {
+    panel?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = panel?.classList.contains("hidden") === false;
+    setMenuState(!isOpen);
+  });
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => setMenuState(false));
+  });
+</script>

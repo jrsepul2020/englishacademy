@@ -1,0 +1,404 @@
+---
+/**
+ * Por qué Educana
+ */
+import Container from "./Container.astro";
+---
+
+<section id="porque-educana" class="why section-space" aria-labelledby="why-heading">
+  <Container class="why__inner">
+    <header class="why__header">
+      <p class="why__eyebrow">Por qué Educana</p>
+      <h2 id="why-heading" class="why__title">
+        Aprender inglés es mucho más que ir a clase.
+      </h2>
+      <p class="why__lead">
+        Experiencia, profesores y una preparación pensada para que avances con confianza.
+      </p>
+    </header>
+
+    <div class="why__grid">
+      <article class="why-card why-card--teal why-card--wide">
+        <div class="why-card__top">
+          <span class="why-card__label">Trayectoria en Sevilla Este</span>
+          <span class="why-card__dots" aria-hidden="true">
+            <span class="why-card__dot why-card__dot--yellow"></span>
+            <span class="why-card__dot why-card__dot--soft"></span>
+          </span>
+        </div>
+        <div class="why-card__hero">
+          <span class="why-card__stat">20+</span>
+          <h3 class="why-card__name">Años enseñando inglés</h3>
+        </div>
+        <p class="why-card__text">
+          Más de 20 años impartiendo clases en nuestra academia de Sevilla Este, acompañando a
+          cientos de alumnos en su aprendizaje.
+        </p>
+      </article>
+
+      <article class="why-card why-card--cream">
+        <div class="why-card__top">
+          <span class="why-card__label why-card__label--teal">Atención personalizada</span>
+        </div>
+        <h3 class="why-card__heading">Grupos reducidos</h3>
+        <p class="why-card__text why-card__text--dark">
+          Nuestros cursos de Inglés en Sevilla Este son reducidos, así el alumno asimila mejor los
+          conocimientos y participa activamente.
+        </p>
+      </article>
+
+      <article class="why-card why-card--white">
+        <div class="why-card__top">
+          <span class="why-card__label why-card__label--green">Equipo docente</span>
+        </div>
+        <h3 class="why-card__heading">Profesores titulados y con experiencia</h3>
+        <p class="why-card__text why-card__text--dark">
+          Profesores titulados, bilingües y con experiencia, muy conocedores de la estructura del
+          examen y motivados para ayudar al alumno.
+        </p>
+      </article>
+
+      <article class="why-card why-card--navy why-card--wide why-card--split">
+        <div class="why-card__col">
+          <span class="why-card__label why-card__label--teal">Centro oficial</span>
+          <h3 class="why-card__heading why-card__heading--light">Centro Examinador Trinity</h3>
+          <p class="why-card__text">
+            Educana es Centro Examinador Oficial de Trinity College London y los exámenes pueden
+            realizarse en el propio centro.
+          </p>
+        </div>
+        <div class="why-card__col why-card__col--divider">
+          <span class="why-card__label why-card__label--yellow">Práctica real</span>
+          <h3 class="why-card__heading why-card__heading--light">Test Trialling Gratuito</h3>
+          <p class="why-card__text">
+            Practica los formatos de examen en condiciones similares a las reales y desarrolla plena
+            confianza antes de presentarte.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="why__pill">
+      <span class="why__pill-dot" aria-hidden="true"></span>
+      <span class="why__pill-title">Matrícula gratuita</span>
+      <span class="why__pill-note">Sin costes de inscripción adicionales en Educana</span>
+    </div>
+
+    <p class="why__closing">Tu objetivo. Nuestro acompañamiento.</p>
+  </Container>
+</section>
+
+<style>
+  .why {
+    --why-teal: #009f99;
+    --why-teal-deep: #007a75;
+    --why-navy: #14213d;
+    --why-cream: #f7f5ef;
+    --why-yellow: #dddb04;
+    --why-green: #93c020;
+    background: var(--why-teal);
+    color: #fff;
+  }
+
+  .why__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .why__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 42rem;
+  }
+
+  .why__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--why-yellow);
+  }
+
+  .why__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .why__lead {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .why__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .why-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.5rem;
+    min-height: 100%;
+  }
+
+  .why-card--teal {
+    background: var(--why-teal-deep);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #fff;
+  }
+
+  .why-card--cream {
+    background: var(--why-cream);
+    color: var(--why-navy);
+  }
+
+  .why-card--white {
+    background: #fff;
+    color: var(--why-navy);
+  }
+
+  .why-card--navy {
+    background: var(--why-navy);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+
+  .why-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .why-card__label {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .why-card__label--teal {
+    color: var(--why-teal);
+  }
+
+  .why-card__label--green {
+    color: var(--why-green);
+  }
+
+  .why-card__label--yellow {
+    color: var(--why-yellow);
+  }
+
+  .why-card__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .why-card__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+  }
+
+  .why-card__dot--yellow {
+    background: var(--why-yellow);
+  }
+
+  .why-card__dot--soft {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: rgb(255 255 255 / 0.4);
+  }
+
+  .why-card__hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .why-card__stat {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--why-yellow);
+  }
+
+  .why-card__name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .why-card__heading {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--why-navy);
+  }
+
+  .why-card__heading--light {
+    color: #fff;
+  }
+
+  .why-card__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .why-card__text--dark {
+    color: rgb(20 33 61 / 0.8);
+  }
+
+  .why-card--split {
+    gap: 1.5rem;
+  }
+
+  .why-card__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .why-card__col--divider {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .why__pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.15rem 1.5rem;
+    border-radius: 999px;
+    background: var(--why-yellow);
+    color: var(--why-navy);
+  }
+
+  .why__pill-dot {
+    display: none;
+  }
+
+  .why__pill-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .why__pill-note {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgb(20 33 61 / 0.78);
+  }
+
+  .why__closing {
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-align: center;
+    color: #fff;
+  }
+
+  @media (min-width: 640px) {
+    .why__pill {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-inline: 2rem;
+    }
+
+    .why__pill-dot {
+      display: block;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 999px;
+      background: var(--why-teal);
+    }
+
+    .why__pill-title {
+      margin-right: auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .why__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .why-card--wide {
+      grid-column: span 2;
+    }
+
+    .why-card--split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .why-card__col--divider {
+      padding-top: 0;
+      padding-left: 1.75rem;
+      border-top: 0;
+      border-left: 1px solid rgb(255 255 255 / 0.14);
+    }
+
+    .why-card__hero {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .why__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .why-card--wide {
+      grid-column: span 2;
+    }
+
+    .why-card {
+      padding: 2rem 1.75rem;
+    }
+  }
+</style>
