@@ -1,0 +1,717 @@
+---
+/**
+ * Landing de curso Kids / Teens / Adultos
+ */
+import type { CoursePage } from "../data/courses";
+import { courseList, sharedBenefits, sharedModalities } from "../data/courses";
+import Button from "./Button.astro";
+import Container from "./Container.astro";
+
+interface Props {
+  course: CoursePage;
+}
+
+const { course } = Astro.props;
+const others = courseList.filter((item) => item.id !== course.id);
+---
+
+<section
+  class="course-hero"
+  style={`--course-accent: ${course.accent}; --course-accent-ink: ${course.accentInk};`}
+  aria-labelledby="course-hero-heading"
+>
+  <div class="course-hero__copy">
+    <Container class="course-hero__copy-inner">
+      <p class="course-hero__eyebrow">{course.eyebrow}</p>
+      <h1 id="course-hero-heading" class="course-hero__title">{course.heroTitle}</h1>
+      <p class="course-hero__lead">{course.lead}</p>
+      <div class="course-hero__actions">
+        <Button href="#curso-contacto" size="lg">Solicitar información</Button>
+        <Button href="/#modalidades" variant="outline" size="lg" class="course-hero__outline">
+          Ver modalidades
+        </Button>
+      </div>
+      <p class="course-hero__audience">{course.audience}</p>
+    </Container>
+  </div>
+  <div class="course-hero__media">
+    <img
+      src={course.image}
+      alt={course.imageAlt}
+      width="1200"
+      height="900"
+      class="course-hero__img"
+      decoding="async"
+    />
+  </div>
+</section>
+
+<section class="course-intro section-space" aria-labelledby="course-intro-heading">
+  <Container class="course-intro__inner">
+    <div class="course-intro__text">
+      <p class="course-intro__eyebrow">Sobre el curso</p>
+      <h2 id="course-intro-heading" class="course-intro__title">{course.title}.</h2>
+      {course.intro.map((paragraph) => <p class="course-intro__p">{paragraph}</p>)}
+    </div>
+    <ul class="course-intro__goals">
+      {
+        course.goals.map((goal) => (
+          <li class="course-intro__goal">
+            <span class="course-intro__goal-mark" aria-hidden="true" />
+            {goal}
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<section
+  class="course-highlights section-space"
+  style={`--course-accent: ${course.accent}; --course-accent-ink: ${course.accentInk};`}
+  aria-labelledby="course-highlights-heading"
+>
+  <Container>
+    <header class="course-highlights__header">
+      <p class="course-highlights__eyebrow">Por qué este curso</p>
+      <h2 id="course-highlights-heading" class="course-highlights__title">
+        Pensado para tu etapa.
+      </h2>
+    </header>
+    <ul class="course-highlights__grid">
+      {
+        course.highlights.map((item) => (
+          <li class="course-highlights__card">
+            <h3 class="course-highlights__card-title">{item.title}</h3>
+            <p class="course-highlights__card-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<section class="course-modalities section-space" aria-labelledby="course-modalities-heading">
+  <Container>
+    <header class="course-modalities__header">
+      <p class="course-modalities__eyebrow">Modalidades</p>
+      <h2 id="course-modalities-heading" class="course-modalities__title">
+        Elige el ritmo que encaja contigo.
+      </h2>
+      <p class="course-modalities__lead">{course.modalitiesNote}</p>
+    </header>
+    <ul class="course-modalities__grid">
+      {
+        sharedModalities.map((mod) => (
+          <li class="course-modalities__card">
+            <p class="course-modalities__levels">{mod.levels}</p>
+            <h3 class="course-modalities__name">{mod.name}</h3>
+            <dl class="course-modalities__meta">
+              <div>
+                <dt>Duración</dt>
+                <dd>{mod.duration}</dd>
+              </div>
+              <div>
+                <dt>Clases</dt>
+                <dd>{mod.hours}</dd>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd>{mod.schedule}</dd>
+              </div>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<section class="course-benefits section-space" aria-labelledby="course-benefits-heading">
+  <Container>
+    <header class="course-benefits__header">
+      <p class="course-benefits__eyebrow">Academia Educana</p>
+      <h2 id="course-benefits-heading" class="course-benefits__title">
+        Lo que incluye estudiar con nosotros.
+      </h2>
+    </header>
+    <ul class="course-benefits__grid">
+      {
+        sharedBenefits.map((item) => (
+          <li class="course-benefits__card">
+            <h3 class="course-benefits__card-title">{item.title}</h3>
+            <p class="course-benefits__card-text">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="course-benefits__note">
+      También preparamos exámenes de Trinity, Cambridge, Escuela Oficial de Idiomas y Aptis. Somos
+      Centro Examinador Oficial de Trinity College London: puedes realizar el examen en nuestro propio
+      centro.
+    </p>
+  </Container>
+</section>
+
+<section
+  id="curso-contacto"
+  class="course-cta section-space"
+  style={`--course-accent: ${course.accent};`}
+  aria-labelledby="course-cta-heading"
+>
+  <Container class="course-cta__inner">
+    <h2 id="course-cta-heading" class="course-cta__title">
+      ¿A qué esperas? Apúntate a nuestros cursos de inglés.
+    </h2>
+    <p class="course-cta__lead">
+      Infórmate sin compromiso. Te ayudamos a encontrar el curso y el horario adecuados.
+    </p>
+    <div class="course-cta__actions">
+      <Button href="tel:+34954409696" size="lg">954 40 96 96</Button>
+      <Button
+        href="https://wa.me/34686085566"
+        variant="outline"
+        size="lg"
+        target="_blank"
+        class="course-cta__wa"
+      >
+        WhatsApp 686 08 55 66
+      </Button>
+    </div>
+    <a href="mailto:secretaria@academiaeducana.com" class="course-cta__mail">
+      secretaria@academiaeducana.com
+    </a>
+  </Container>
+</section>
+
+<section class="course-others section-space" aria-labelledby="course-others-heading">
+  <Container>
+    <header class="course-others__header">
+      <p class="course-others__eyebrow">Más cursos</p>
+      <h2 id="course-others-heading" class="course-others__title">Inglés para cada etapa.</h2>
+    </header>
+    <ul class="course-others__grid">
+      {
+        others.map((item) => (
+          <li>
+            <a href={`/${item.slug}`} class="course-others__card" style={`--card-accent: ${item.accent}`}>
+              <img
+                src={item.image}
+                alt=""
+                width="800"
+                height="600"
+                class="course-others__img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="course-others__category">{item.category}</span>
+              <span class="course-others__name">{item.title}</span>
+              <span class="course-others__link">
+                Ver curso <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .course-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: min(88vh, 52rem);
+    background: #14213d;
+    color: #fff;
+  }
+
+  .course-hero__copy {
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .course-hero__copy-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 36rem;
+  }
+
+  .course-hero__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--course-accent);
+  }
+
+  .course-hero__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .course-hero__lead {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .course-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
+  }
+
+  .course-hero__outline {
+    border-color: rgb(255 255 255 / 0.35) !important;
+    color: #fff !important;
+    background: transparent !important;
+  }
+
+  .course-hero__outline:hover {
+    background: #fff !important;
+    color: #14213d !important;
+    border-color: #fff !important;
+  }
+
+  .course-hero__audience {
+    margin: 0;
+    padding-top: 0.5rem;
+    font-size: 0.92rem;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .course-hero__media {
+    min-height: 18rem;
+    background: var(--course-accent);
+  }
+
+  .course-hero__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+  }
+
+  .course-intro {
+    background: #f7f5ef;
+  }
+
+  .course-intro__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .course-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 40rem;
+  }
+
+  .course-intro__eyebrow,
+  .course-highlights__eyebrow,
+  .course-modalities__eyebrow,
+  .course-benefits__eyebrow,
+  .course-others__eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e50920;
+  }
+
+  .course-intro__title,
+  .course-highlights__title,
+  .course-modalities__title,
+  .course-benefits__title,
+  .course-others__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #14213d;
+    text-wrap: balance;
+  }
+
+  .course-intro__p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgb(20 33 61 / 0.82);
+  }
+
+  .course-intro__goals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .course-intro__goal {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: #fff;
+    border: 1px solid rgb(20 33 61 / 0.1);
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #14213d;
+  }
+
+  .course-intro__goal-mark {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.35rem;
+    border-radius: 999px;
+    background: #e50920;
+  }
+
+  .course-highlights {
+    background: var(--course-accent);
+    color: var(--course-accent-ink);
+  }
+
+  .course-highlights__eyebrow {
+    color: var(--course-accent-ink);
+    opacity: 0.75;
+  }
+
+  .course-highlights__title {
+    color: var(--course-accent-ink);
+  }
+
+  .course-highlights__header,
+  .course-modalities__header,
+  .course-benefits__header,
+  .course-others__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 38rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .course-highlights__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .course-highlights__card {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: rgb(20 33 61 / 0.12);
+  }
+
+  .course-highlights__card-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--course-accent-ink);
+  }
+
+  .course-highlights__card-text {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--course-accent-ink);
+    opacity: 0.88;
+  }
+
+  .course-modalities {
+    background: #fff;
+  }
+
+  .course-modalities__lead {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgb(20 33 61 / 0.75);
+  }
+
+  .course-modalities__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .course-modalities__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #f7f5ef;
+    border: 1px solid rgb(20 33 61 / 0.1);
+  }
+
+  .course-modalities__levels {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e50920;
+  }
+
+  .course-modalities__name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #14213d;
+  }
+
+  .course-modalities__meta {
+    margin: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .course-modalities__meta dt {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(20 33 61 / 0.45);
+  }
+
+  .course-modalities__meta dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+    color: #14213d;
+  }
+
+  .course-benefits {
+    background: #14213d;
+    color: #fff;
+  }
+
+  .course-benefits__eyebrow {
+    color: #009f99;
+  }
+
+  .course-benefits__title {
+    color: #fff;
+  }
+
+  .course-benefits__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .course-benefits__card {
+    padding: 1.35rem 1.4rem;
+    border-radius: 1.25rem;
+    background: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .course-benefits__card-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .course-benefits__card-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.78);
+  }
+
+  .course-benefits__note {
+    margin: 1.75rem 0 0;
+    max-width: 42rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  .course-cta {
+    background: var(--course-accent);
+  }
+
+  .course-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 42rem;
+  }
+
+  .course-cta__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .course-cta__lead {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .course-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
+  }
+
+  .course-cta__wa {
+    border-color: rgb(255 255 255 / 0.5) !important;
+    color: #fff !important;
+    background: transparent !important;
+  }
+
+  .course-cta__wa:hover {
+    background: #fff !important;
+    color: #14213d !important;
+  }
+
+  .course-cta__mail {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 0.85);
+    text-decoration: none;
+  }
+
+  .course-cta__mail:hover {
+    color: #fff;
+  }
+
+  .course-others {
+    background: #f7f5ef;
+  }
+
+  .course-others__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .course-others__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .course-others__img {
+    display: block;
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    background: #14213d;
+  }
+
+  .course-others__category {
+    margin-top: 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--card-accent);
+  }
+
+  .course-others__name {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #14213d;
+  }
+
+  .course-others__link {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+
+  @media (min-width: 768px) {
+    .course-highlights__grid,
+    .course-benefits__grid,
+    .course-others__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .course-modalities__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .course-hero {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .course-hero__media,
+    .course-hero__img {
+      min-height: 100%;
+    }
+
+    .course-intro__inner {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .course-highlights__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .course-benefits__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

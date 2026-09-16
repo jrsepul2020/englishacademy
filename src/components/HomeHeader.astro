@@ -4,12 +4,12 @@ import Button from "./Button.astro";
 import { Menu, X } from "lucide-astro";
 
 const navLinks = [
-  { label: "Cursos", href: "#cursos" },
-  { label: "Exámenes", href: "#examenes" },
+  { label: "Cursos", href: "/#cursos" },
+  { label: "Exámenes", href: "/#examenes" },
   { label: "Trinity", href: "/trinity" },
-  { label: "Niveles", href: "#niveles" },
-  { label: "Metodología", href: "#metodologia" },
-  { label: "Academia", href: "#academia" },
+  { label: "Niveles", href: "/#niveles" },
+  { label: "Metodología", href: "/#metodologia" },
+  { label: "Academia", href: "/#academia" },
 ];
 ---
 
@@ -34,7 +34,7 @@ const navLinks = [
 
     <div class="flex items-center gap-2.5 sm:gap-3">
       <Button
-        href="#hero"
+        href="/#hero"
         size="md"
         class="min-h-11 px-4 text-[0.82rem] sm:min-h-[52px] sm:px-6 sm:text-sm"
       >
@@ -72,7 +72,7 @@ const navLinks = [
           </a>
         ))
       }
-      <Button href="#hero" size="md" class="mt-2 w-full justify-center">
+      <Button href="/#hero" size="md" class="mt-2 w-full justify-center">
         Prueba de nivel
       </Button>
     </Container>
